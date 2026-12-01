@@ -1,0 +1,98 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          # User Service Routes (Auth, Users, Wards)
+          - id: auth-route
+            uri: http://localhost:8081
+            predicates:
+              - Path=/api/auth/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          - id: users-route
+            uri: http://localhost:8081
+            predicates:
+              - Path=/api/users/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          - id: wards-route
+            uri: http://localhost:8081
+            predicates:
+              - Path=/api/wards/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          
+          # Notifications Route (User Service)
+          - id: notifications-route
+            uri: http://localhost:8081
+            predicates:
+              - Path=/api/notifications/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          
+          # Citizen Reporting Service Route (Complaints)
+          - id: complaints-route
+            uri: http://localhost:8082
+            predicates:
+              - Path=/api/complaints/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+
+          # Officer Service Routes (Inspections, Hotspots)
+          - id: inspections-route
+            uri: http://localhost:8083
+            predicates:
+              - Path=/api/inspections/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          - id: hotspots-route
+            uri: http://localhost:8083
+            predicates:
+              - Path=/api/hotspots/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+
+          # Dashboard Service Routes (Dashboard, Analytics, Regional Summaries)
+          - id: dashboard-route
+            uri: http://localhost:8084
+            predicates:
+              - Path=/api/dashboard/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          - id: analytics-route
+            uri: http://localhost:8084
+            predicates:
+              - Path=/api/analytics/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+          - id: regional-summaries-route
+            uri: http://localhost:8084
+            predicates:
+              - Path=/api/regional-summaries/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials
+
+          # AI Prediction Service Route (AI endpoints)
+          - id: ai-route
+            uri: http://localhost:8085
+            predicates:
+              - Path=/api/ai/**
+            filters:
+              - RemoveResponseHeader=Access-Control-Allow-Origin
+              - RemoveResponseHeader=Access-Control-Allow-Credentials

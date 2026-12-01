@@ -1,0 +1,8 @@
+# Maven Build Folder
+target/
+
+# Eclipse IDE Configuration Files
+.project
+.classpath
+.settings/
+.factorypath

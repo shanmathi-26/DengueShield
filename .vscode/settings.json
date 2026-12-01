@@ -1,0 +1,6 @@
+{
+  "java.compiler.annotationProcessing.enabled": true,
+  "java.jdt.ls.lombokSupport.enabled": true,
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.autobuild.enabled": true
+}

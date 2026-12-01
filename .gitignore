@@ -1,0 +1,40 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+env/
+ENV/
+**/.venv/
+**/venv/
+
+# Python cache & artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & Secrets
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+
+# Build & Generated folders
+dist/
+dev-dist/
+**/dev-dist/
+build/
+**/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Large archives, backups & local uploads
+DengueShield (3).zip
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend-java_backup/
+backend-java/citizen-reporting-service/uploads/
+backend-java/user-service/findstr
